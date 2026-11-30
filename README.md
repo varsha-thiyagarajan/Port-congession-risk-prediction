@@ -36,10 +36,3 @@ src/legacy/               your original notebook and scripts, kept for reference
 Overview (the 5-step story) · Port map (replay any hour, hotspots, zones) · Forecast (latest forecast, replay vs reality, what-if, model card with SHAP) · Alerts (late-arrival table, long-stay, queue surges) · Insights gallery (14 visuals, client + "so what") · Cost & decisions (demurrage calculator, action table) · Data & method.
 The sidebar has a **replay clock**: pick any hour and the map, alerts and decisions update. This is the replacement for the optional live AISStream feed.
 
-## What changed from the original idea (and why)
-1. **A bigger target.** Only about 22 ships had a clean anchorage-to-berth wait. The pipeline now tracks every ship from port entry to berth (123 arrivals, 18 delayed), which supports real statistics.
-2. **A forecast that is tested honestly.** The earlier models lost to "same as 3 hours ago". Validation is now rolling-origin, and the result is reported as found: the model only wins at 24 h ahead (about 30% lower error), so that is the horizon the dashboard promotes.
-3. **Simple inputs.** Berth count, weekday and weather did not improve forecasts, so the final model uses the queue's history and the forecast hour. The tests are kept in `outputs/tables/feature_ablation.csv`.
-4. **Local time.** Charts use Pacific time (AIS is UTC).
-5. Dropped per your scope list: Optuna, Isolation Forest, live feed. PortWatch data was not supplied.
-
